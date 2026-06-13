@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NŌVA Studio — Sáng tạo không giới hạn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0e0e0e;
+      --paper:    #f7f5f0;
+      --accent:   #c84b2f;
+      --mid:      #6b6560;
+      --pale:     #e8e4dc;
+      --white:    #ffffff;
+
+      --f-display: 'Playfair Display', Georgia, serif;
+      --f-body:    'Space Grotesk', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(247,245,240,.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pale);
+    }
+
+    .logo {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--mid);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--white) !important;
+      padding: .5rem 1.2rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover { background: var(--accent); color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5vw 4rem;
+      gap: 4rem;
+    }
+
+    .hero-text { max-width: 560px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block; width: 2rem; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--f-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 2rem;
+      font-family: var(--f-body);
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: all .22s;
+    }
+
+    .btn-primary {
+      background: var(--ink); color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      height: 520px;
+    }
+
+    .hero-card {
+      position: absolute;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .hero-card-main {
+      width: 70%; height: 420px;
+      top: 0; right: 0;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 2rem;
+    }
+
+    .card-label {
+      font-size: .7rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-bottom: .4rem;
+    }
+
+    .card-title {
+      font-family: var(--f-display);
+      font-size: 1.6rem;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    /* Floating dots grid */
+    .dots-grid {
+      position: absolute; top: 60px; left: -20px;
+      display: grid;
+      grid-template-columns: repeat(6, 8px);
+      gap: 10px;
+      opacity: .35;
+    }
+
+    .dots-grid span {
+      display: block; width: 4px; height: 4px;
+      border-radius: 50%; background: var(--ink);
+    }
+
+    .stat-pill {
+      position: absolute;
+      bottom: 40px; left: 0;
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.12);
+      display: flex; align-items: center; gap: 1rem;
+    }
+
+    .stat-num {
+      font-family: var(--f-display);
+      font-size: 2rem; font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-text { font-size: .78rem; color: var(--mid); line-height: 1.4; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      border-top: 1px solid var(--pale);
+      border-bottom: 1px solid var(--pale);
+      overflow: hidden;
+      padding: .9rem 0;
+      background: var(--ink);
+    }
+
+    .marquee {
+      display: flex; gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 18s linear infinite;
+    }
+
+    .marquee span {
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      flex-shrink: 0;
+    }
+
+    .marquee span.dot { color: var(--accent); font-size: 1rem; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SERVICES ── */
+    .section { padding: 6rem 5vw; }
+
+    .section-header {
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    h2 {
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1; letter-spacing: -.02em;
+    }
+
+    .section-link {
+      font-size: .85rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent); text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: var(--pale);
+      border: 1.5px solid var(--pale);
+    }
+
+    .service-item {
+      background: var(--paper);
+      padding: 2.5rem 2rem;
+      transition: background .2s;
+      cursor: default;
+    }
+
+    .service-item:hover { background: var(--ink); }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      border-radius: 2px;
+      background: var(--pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.25rem;
+      transition: background .2s;
+    }
+
+    .service-item:hover .service-icon { background: var(--accent); }
+
+    .service-item h3 {
+      font-size: 1.05rem; font-weight: 600;
+      margin-bottom: .6rem;
+      transition: color .2s;
+    }
+
+    .service-item:hover h3 { color: var(--white); }
+
+    .service-item p {
+      font-size: .875rem;
+      color: var(--mid);
+      line-height: 1.65;
+      transition: color .2s;
+    }
+
+    .service-item:hover p { color: rgba(255,255,255,.6); }
+
+    /* ── WORK / PROJECTS ── */
+    .work-section { background: var(--ink); color: var(--white); }
+
+    .work-section .eyebrow { color: var(--accent); }
+
+    .work-section h2 { color: var(--white); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .project-card:nth-child(1) { grid-column: span 7; }
+    .project-card:nth-child(2) { grid-column: span 5; }
+    .project-card:nth-child(3) { grid-column: span 5; }
+    .project-card:nth-child(4) { grid-column: span 7; }
+
+    .project-bg {
+      width: 100%; height: 100%;
+      transition: transform .5s ease;
+    }
+
+    .project-card:hover .project-bg { transform: scale(1.05); }
+
+    .project-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 60%);
+      padding: 1.5rem;
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .project-tag {
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .3rem;
+    }
+
+    .project-name {
+      font-family: var(--f-display);
+      font-size: 1.25rem; color: var(--white);
+    }
+
+    /* Gradient backgrounds for demo cards */
+    .grad-1 { background: linear-gradient(135deg,#667eea,#764ba2); }
+    .grad-2 { background: linear-gradient(135deg,#f093fb,#f5576c); }
+    .grad-3 { background: linear-gradient(135deg,#4facfe,#00f2fe); }
+    .grad-4 { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--white);
+      padding: 2rem;
+      border: 1px solid var(--pale);
+      border-radius: 3px;
+    }
+
+    .quote-mark {
+      font-family: var(--f-display);
+      font-size: 4rem; line-height: .8;
+      color: var(--accent); opacity: .25;
+      margin-bottom: .5rem;
+    }
+
+    .testimonial p {
+      font-size: .95rem;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .author { display: flex; align-items: center; gap: .8rem; }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .author-name { font-size: .875rem; font-weight: 600; }
+    .author-role { font-size: .75rem; color: var(--mid); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--accent);
+      padding: 5rem 5vw;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--f-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-banner p {
+      color: rgba(255,255,255,.8);
+      font-size: 1.05rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-white:hover { background: var(--ink); color: var(--white); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,.5);
+      padding: 3rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    footer .logo { color: var(--white); }
+
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    .footer-links a {
+      text-decoration: none;
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-copy { font-size: .78rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 6rem; }
+      .hero-visual { height: 300px; }
+      .hero-card-main { height: 260px; width: 80%; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card { grid-column: span 1 !important; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee { animation: none; }
+      .project-bg { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">NŌ<span>VA</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Dịch vụ</a></li>
+      <li><a href="#work">Dự án</a></li>
+      <li><a href="#testimonials">Khách hàng</a></li>
+      <li><a href="#contact" class="btn nav-cta">Liên hệ</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Studio sáng tạo</span>
+      <h1>Ý tưởng trở thành <em>tác phẩm</em></h1>
+      <p class="hero-desc">
+        Chúng tôi thiết kế thương hiệu, sản phẩm kỹ thuật số và trải nghiệm
+        người dùng khó quên — từ chiến lược đến từng pixel cuối cùng.
+      </p>
+      <div class="btn-group">
+        <a href="#work" class="btn btn-primary">Xem dự án →</a>
+        <a href="#contact" class="btn btn-outline">Bắt đầu dự án</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Dot grid decoration -->
+      <div class="dots-grid">
+        <script>
+          document.write(Array(60).fill('<span></span>').join(''));
+        </script>
+      </div>
+
+      <!-- Main card -->
+      <div class="hero-card hero-card-main">
+        <div class="card-label">Dự án nổi bật — 2025</div>
+        <div class="card-title">Re-brand toàn diện<br>cho Lunar Finance</div>
+      </div>
+
+      <!-- Stat pill -->
+      <div class="stat-pill">
+        <div class="stat-num">180+</div>
+        <div class="stat-text">Dự án<br>hoàn thành</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee">
+      <span>Thiết kế thương hiệu</span><span class="dot">·</span>
+      <span>UI / UX</span><span class="dot">·</span>
+      <span>Motion graphics</span><span class="dot">·</span>
+      <span>Phát triển web</span><span class="dot">·</span>
+      <span>Chiến lược nội dung</span><span class="dot">·</span>
+      <span>Thiết kế thương hiệu</span><span class="dot">·</span>
+      <span>UI / UX</span><span class="dot">·</span>
+      <span>Motion graphics</span><span class="dot">·</span>
+      <span>Phát triển web</span><span class="dot">·</span>
+      <span>Chiến lược nội dung</span><span class="dot">·</span>
+      <span>Thiết kế thương hiệu</span><span class="dot">·</span>
+      <span>UI / UX</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Chúng tôi làm gì</span>
+        <h2>Dịch vụ<br>của chúng tôi</h2>
+      </div>
+      <a href="#contact" class="section-link">Tư vấn miễn phí →</a>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">🎨</div>
+        <h3>Thiết kế thương hiệu</h3>
+        <p>Logo, bộ nhận diện, typography và hệ thống màu sắc nhất quán trên mọi điểm chạm.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">📱</div>
+        <h3>Thiết kế UI / UX</h3>
+        <p>Giao diện trực quan, luồng trải nghiệm mượt mà từ nghiên cứu người dùng đến prototype.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">💻</div>
+        <h3>Phát triển web</h3>
+        <p>Website và ứng dụng web tốc độ cao, chuẩn SEO, trên mọi thiết bị và trình duyệt.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🎬</div>
+        <h3>Motion & Video</h3>
+        <p>Hoạt ảnh thương hiệu, video quảng bá và motion graphics kể câu chuyện của bạn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section work-section" id="work">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2>Dự án gần đây</h2>
+      </div>
+      <a href="#" class="section-link">Xem tất cả →</a>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-bg grad-1"></div>
+        <div class="project-overlay">
+          <div class="project-tag">Branding · 2025</div>
+          <div class="project-name">Lunar Finance — Re-brand</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-bg grad-2"></div>
+        <div class="project-overlay">
+          <div class="project-tag">UI/UX · 2025</div>
+          <div class="project-name">Bloom — App sức khỏe</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-bg grad-3"></div>
+        <div class="project-overlay">
+          <div class="project-tag">Web · 2024</div>
+          <div class="project-name">Viet Craft — Thương mại điện tử</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-bg grad-4"></div>
+        <div class="project-overlay">
+          <div class="project-tag">Motion · 2024</div>
+          <div class="project-name">Orion Labs — Brand film</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Phản hồi</span>
+        <h2>Khách hàng<br>nói gì về chúng tôi</h2>
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>NŌVA đã giúp chúng tôi định vị lại thương hiệu hoàn toàn. Kết quả vượt xa kỳ vọng — nhận diện mới mẻ, chuyên nghiệp và thực sự kể được câu chuyện của công ty.</p>
+        <div class="author">
+          <div class="author-avatar" style="background:#c84b2f;">T</div>
+          <div>
+            <div class="author-name">Trần Minh Khoa</div>
+            <div class="author-role">CEO, Lunar Finance</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>Giao diện ứng dụng mà nhóm NŌVA thiết kế đạt điểm hài lòng người dùng cao nhất từ trước đến nay. Họ không chỉ thiết kế đẹp — họ hiểu sản phẩm.</p>
+        <div class="author">
+          <div class="author-avatar" style="background:#4facfe;">N</div>
+          <div>
+            <div class="author-name">Nguyễn Phương Linh</div>
+            <div class="author-role">Product Lead, Bloom Health</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial">
+        <div class="quote-mark">"</div>
+        <p>Từ brief đến bàn giao chỉ 6 tuần, chất lượng không thua gì agency quốc tế nhưng phối hợp dễ dàng hơn nhiều. Chúng tôi sẽ tiếp tục hợp tác dài hạn.</p>
+        <div class="author">
+          <div class="author-avatar" style="background:#43e97b;">H</div>
+          <div>
+            <div class="author-name">Hoàng Đức Việt</div>
+            <div class="author-role">Marketing Director, Viet Craft</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" id="contact">
+    <h2>Sẵn sàng bắt đầu<br>dự án tiếp theo?</h2>
+    <p>Hãy kể cho chúng tôi nghe về ý tưởng của bạn — buổi tư vấn đầu tiên hoàn toàn miễn phí.</p>
+    <a href="mailto:hello@novastudio.vn" class="btn btn-white">Gửi yêu cầu dự án →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="logo">NŌ<span>VA</span></a>
+    <div class="footer-links">
+      <a href="#services">Dịch vụ</a>
+      <a href="#work">Dự án</a>
+      <a href="#testimonials">Về chúng tôi</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+    <span class="footer-copy">© 2025 NŌVA Studio. Bảo lưu mọi quyền.</span>
+  </footer>
+
+</body>
+</html>
